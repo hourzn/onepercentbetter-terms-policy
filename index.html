@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1% Better - Build Better Habits, One Day at a Time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #060810;
+            --surface: #0c111d;
+            --elevated: #121a2c;
+            --border: rgba(148, 163, 184, 0.18);
+            --text-primary: #f5f7ff;
+            --text-secondary: #c4d0ec;
+            --text-tertiary: #7f8cab;
+            --primary: #6c74ff;
+            --accent: #f78a49;
+            --success: #28c76f;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--background); color: var(--text-primary); line-height: 1.7; min-height: 100vh; }
+        .gradient-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 20% 20%, rgba(108, 116, 255, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(247, 138, 73, 0.1) 0%, transparent 50%); pointer-events: none; z-index: 0; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 60px 24px; position: relative; z-index: 1; }
+        header { text-align: center; margin-bottom: 80px; }
+        .logo { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+        .logo-icon { width: 64px; height: 64px; border-radius: 16px; object-fit: contain; box-shadow: 0 8px 32px rgba(108, 116, 255, 0.3); }
+        .logo-text { font-size: 32px; font-weight: 800; background: linear-gradient(135deg, var(--text-primary), var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h1 { font-size: 56px; font-weight: 800; margin-bottom: 24px; line-height: 1.1; }
+        h1 .highlight { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tagline { color: var(--text-secondary); font-size: 22px; max-width: 600px; margin: 0 auto 40px; }
+        .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), #8b5cf6); color: white; box-shadow: 0 4px 20px rgba(108, 116, 255, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(108, 116, 255, 0.5); }
+        .btn-secondary { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--elevated); border-color: var(--primary); }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 80px; }
+        .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-4px); border-color: var(--primary); box-shadow: 0 8px 32px rgba(108, 116, 255, 0.15); }
+        .feature-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--elevated), var(--surface)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-secondary); font-size: 15px; }
+        .legal-links { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 40px; text-align: center; }
+        .legal-links h2 { font-size: 24px; margin-bottom: 24px; }
+        .legal-grid { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+        .legal-card { background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 24px 40px; text-decoration: none; color: var(--text-primary); transition: all 0.3s ease; }
+        .legal-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .legal-card span { font-size: 32px; display: block; margin-bottom: 8px; }
+        footer { text-align: center; margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--border); }
+        .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 24px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-secondary); font-size: 14px; text-decoration: none; }
+        .footer-links a:hover { color: var(--primary); }
+        .copyright { color: var(--text-tertiary); font-size: 14px; }
+        @media (max-width: 768px) { .container { padding: 40px 16px; } h1 { font-size: 36px; } .tagline { font-size: 18px; } .logo-text { font-size: 24px; } .logo-icon { width: 48px; height: 48px; font-size: 24px; } .cta-buttons { flex-direction: column; } .btn { width: 100%; justify-content: center; } .footer-links { flex-direction: column; gap: 16px; } }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="./logo.png" alt="1% Better Logo" class="logo-icon">
+                <span class="logo-text">1% Better</span>
+            </div>
+            <h1>Build Better Habits,<br><span class="highlight">One Day at a Time</span></h1>
+            <p class="tagline">A beautifully gamified habit tracker inspired by Atomic Habits. Focus on becoming just 1% better every day.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary"><span>📱</span> Download on App Store</a>
+                <a href="mailto:1percentbettertildeath@gmail.com" class="btn btn-secondary"><span>✉️</span> Contact Us</a>
+            </div>
+        </header>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Focus on One Habit</h3>
+                <p>Master one habit at a time. Small steps lead to massive transformation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Habit Coach</h3>
+                <p>Get personalized suggestions and motivation from our AI coach.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Streak Tracking</h3>
+                <p>Build momentum with visual streaks and celebrate milestones.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Gamified Progress</h3>
+                <p>Beautiful animations and satisfying feedback for every check-in.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Smart Reminders</h3>
+                <p>Customizable notifications at your preferred times.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Analytics</h3>
+                <p>Visualize your journey with detailed insights and patterns.</p>
+            </div>
+        </div>
+
+        <div class="legal-links">
+            <h2>Legal Information</h2>
+            <div class="legal-grid">
+                <a href="./policy/" class="legal-card"><span>🔒</span>Privacy Policy</a>
+                <a href="./terms/" class="legal-card"><span>📜</span>Terms of Service</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="./terms/">Terms of Service</a>
+                <a href="./policy/">Privacy Policy</a>
+                <a href="mailto:1percentbettertildeath@gmail.com">Contact Support</a>
+            </div>
+            <p class="copyright">© 2026 1% Better. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

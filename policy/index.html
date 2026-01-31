@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - 1% Better</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #060810;
+            --surface: #0c111d;
+            --elevated: #121a2c;
+            --card: #172134;
+            --border: rgba(148, 163, 184, 0.18);
+            --text-primary: #f5f7ff;
+            --text-secondary: #c4d0ec;
+            --text-tertiary: #7f8cab;
+            --primary: #6c74ff;
+            --accent: #f78a49;
+            --success: #28c76f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .gradient-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 400px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(108, 116, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header { text-align: center; margin-bottom: 60px; }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .logo-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle { color: var(--text-secondary); font-size: 18px; }
+
+        .last-updated {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        .content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2:first-child { margin-top: 0; }
+
+        h2::before {
+            content: '';
+            width: 4px; height: 24px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        p { color: var(--text-secondary); margin-bottom: 16px; }
+
+        ul, ol { color: var(--text-secondary); margin-bottom: 16px; padding-left: 24px; }
+        li { margin-bottom: 8px; }
+        li::marker { color: var(--primary); }
+
+        strong { color: var(--text-primary); font-weight: 600; }
+
+        a { color: var(--primary); text-decoration: none; transition: color 0.2s ease; }
+        a:hover { color: var(--accent); }
+
+        .highlight-box {
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 24px 0;
+        }
+        .highlight-box.important { border-left: 4px solid var(--primary); }
+        .highlight-box.success { border-left: 4px solid var(--success); }
+        .highlight-box.warning { border-left: 4px solid var(--accent); }
+
+        .data-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+        .data-table th, .data-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+        .data-table th { background: var(--elevated); color: var(--text-primary); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .data-table td { color: var(--text-secondary); }
+        .data-table tr:last-child td { border-bottom: none; }
+
+        footer { text-align: center; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); }
+        .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 24px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-secondary); font-size: 14px; }
+        .footer-links a:hover { color: var(--primary); }
+        .copyright { color: var(--text-tertiary); font-size: 14px; }
+
+        @media (max-width: 640px) {
+            .container { padding: 40px 16px; }
+            h1 { font-size: 32px; }
+            .content { padding: 32px 24px; }
+            h2 { font-size: 20px; }
+            .footer-links { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <a href="../"><img src="../logo.png" alt="1% Better Logo" class="logo-icon"></a>
+                <a href="../" style="text-decoration: none;"><span class="logo-text">1% Better</span></a>
+            </div>
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">Your privacy matters to us. Here's how we protect it.</p>
+            <span class="last-updated">Last Updated: January 30, 2026</span>
+        </header>
+
+        <div class="content">
+            <h2>Introduction</h2>
+            <p>Welcome to 1% Better ("we," "our," or "us"). We are committed to protecting your privacy and ensuring you have a positive experience when using our habit tracking application ("App"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information.</p>
+            <p>This Privacy Policy complies with the Apple App Store Review Guidelines (Section 5.1), Google Play Developer Program Policies, the General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA), and the Children's Online Privacy Protection Act (COPPA).</p>
+            
+            <div class="highlight-box success">
+                <strong>Our Commitment:</strong> We believe in minimal data collection. We only collect what's necessary to provide you with a great habit tracking experience. We do not sell your personal data to third parties.
+            </div>
+
+            <h2>Information We Collect</h2>
+            
+            <h3>1. Account Information</h3>
+            <ul>
+                <li><strong>Email address</strong> — For authentication, account recovery, and service communications</li>
+                <li><strong>Password</strong> — Stored only in securely hashed form; never in plain text</li>
+                <li><strong>Username/Display name</strong> (optional) — For personalization</li>
+                <li><strong>Profile picture</strong> (optional) — Stored in encrypted cloud storage</li>
+            </ul>
+
+            <h3>2. Habit & Progress Data</h3>
+            <ul>
+                <li>Habit names, descriptions, and categories</li>
+                <li>Check-in records, dates, and timestamps</li>
+                <li>Streak information and progress statistics</li>
+                <li>Notes you add to check-ins</li>
+                <li>Goal duration and frequency preferences</li>
+                <li>Preferred reminder times</li>
+            </ul>
+
+            <h3>3. AI Coach Interactions</h3>
+            <ul>
+                <li>Chat messages processed to generate personalized responses</li>
+                <li>Habit context used to provide relevant advice</li>
+                <li>AI usage counts tracked for free tier limits</li>
+            </ul>
+            
+            <div class="highlight-box important">
+                <strong>Third-Party AI Disclosure:</strong> AI conversations are processed through OpenAI's API via secure Supabase Edge Functions. By using the AI Coach feature, you consent to your messages being processed by OpenAI. We do not use your data to train AI models.
+            </div>
+
+            <h3>4. Device & Technical Information</h3>
+            <ul>
+                <li><strong>Device type and OS</strong> — For compatibility and debugging</li>
+                <li><strong>Push notification tokens</strong> — To deliver reminders (if enabled)</li>
+                <li><strong>Time zone</strong> — For accurate reminder scheduling</li>
+                <li><strong>App version</strong> — For troubleshooting</li>
+            </ul>
+
+            <h3>5. Purchase Information</h3>
+            <ul>
+                <li>Subscription status and entitlements (managed by RevenueCat)</li>
+                <li>We do NOT receive or store payment card details — payments processed by App Store/Play Store</li>
+            </ul>
+
+            <h2>Information We Do NOT Collect</h2>
+            <div class="highlight-box success">
+                <ul>
+                    <li>❌ No cross-app/website tracking (no IDFA/GAID)</li>
+                    <li>❌ No precise location data</li>
+                    <li>❌ No contacts, photos library, or camera roll access</li>
+                    <li>❌ No health data from HealthKit or Google Fit</li>
+                    <li>❌ No third-party advertising SDKs</li>
+                    <li>❌ No selling of personal information</li>
+                </ul>
+            </div>
+
+            <h2>How We Use Your Information</h2>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Purpose</th><th>Data Used</th><th>Legal Basis</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Core habit tracking</td><td>Habit data, check-ins</td><td>Contract</td></tr>
+                    <tr><td>Habit reminders</td><td>Notification tokens</td><td>Consent</td></tr>
+                    <tr><td>AI coaching</td><td>Chat messages, habit context</td><td>Consent</td></tr>
+                    <tr><td>Authentication</td><td>Email, password (hashed)</td><td>Contract</td></tr>
+                    <tr><td>Subscriptions</td><td>Purchase records</td><td>Contract</td></tr>
+                    <tr><td>Customer support</td><td>Email, account info</td><td>Legitimate interest</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Data Storage & Security</h2>
+            <ul>
+                <li><strong>Supabase</strong> — PostgreSQL database on secure cloud infrastructure</li>
+                <li><strong>Row Level Security (RLS)</strong> — You can only access your own data</li>
+                <li><strong>Encryption in Transit</strong> — TLS 1.2 or higher</li>
+                <li><strong>Encryption at Rest</strong> — AES-256</li>
+                <li><strong>Secure Authentication</strong> — Passwords hashed using bcrypt</li>
+            </ul>
+
+            <h2>Third-Party Services</h2>
+            <ul>
+                <li><strong>Supabase</strong> — Authentication, database, file storage</li>
+                <li><strong>OpenAI</strong> — AI coaching (processes chat messages)</li>
+                <li><strong>RevenueCat</strong> — Subscription management</li>
+                <li><strong>Apple App Store / Google Play</strong> — Distribution and payments</li>
+                <li><strong>Expo</strong> — Push notification delivery</li>
+            </ul>
+            
+            <div class="highlight-box important">
+                <strong>Data Sharing:</strong> We share data with third parties only as necessary to provide the service. We never sell your data for advertising.
+            </div>
+
+            <h2>Your Rights & Choices</h2>
+            <h3>All Users:</h3>
+            <ul>
+                <li><strong>Access</strong> — Request a copy of your data</li>
+                <li><strong>Correction</strong> — Update your profile in the app</li>
+                <li><strong>Deletion</strong> — Delete your account and all data</li>
+                <li><strong>Opt-Out</strong> — Disable notifications anytime</li>
+            </ul>
+
+            <h3>EU/EEA Users (GDPR):</h3>
+            <ul>
+                <li>Data portability, restriction, objection rights</li>
+                <li>Right to lodge complaint with supervisory authority</li>
+            </ul>
+
+            <h3>California Residents (CCPA):</h3>
+            <ul>
+                <li>Right to know, delete, and non-discrimination</li>
+                <li>We do not sell personal information</li>
+            </ul>
+
+            <div class="highlight-box warning">
+                <strong>Exercise Your Rights:</strong>
+                <ul>
+                    <li><strong>Delete Account:</strong> Profile → Scroll to bottom → Delete Account</li>
+                    <li><strong>Data Requests:</strong> Email <a href="mailto:1percentbettertildeath@gmail.com">1percentbettertildeath@gmail.com</a></li>
+                </ul>
+                <p>We respond within 30 days.</p>
+            </div>
+
+            <h2>Data Retention</h2>
+            <ul>
+                <li><strong>Active Account:</strong> Data retained while active</li>
+                <li><strong>After Deletion:</strong> All data permanently deleted; backups removed within 30 days</li>
+            </ul>
+
+            <h2>Children's Privacy</h2>
+            <div class="highlight-box important">
+                <p><strong>Age Requirement:</strong> 1% Better is not for children under 13. We do not knowingly collect data from children under 13.</p>
+                <p>If you believe a child under 13 has provided data, contact us immediately at <a href="mailto:1percentbettertildeath@gmail.com">1percentbettertildeath@gmail.com</a>.</p>
+                <p>Users 13-17 should have parental consent.</p>
+            </div>
+
+            <h2>International Transfers</h2>
+            <p>Data may be transferred internationally. We use Standard Contractual Clauses and Data Processing Agreements to ensure protection.</p>
+
+            <h2>App Store Privacy Labels</h2>
+            <h3>Data Used to Track You:</h3>
+            <p><strong>None</strong></p>
+            <h3>Data Linked to You:</h3>
+            <ul>
+                <li>Contact Info (email)</li>
+                <li>User Content (habits, notes, chat)</li>
+                <li>Identifiers (user ID)</li>
+                <li>Purchases</li>
+            </ul>
+
+            <h2>Changes to This Policy</h2>
+            <p>We'll notify you of significant changes via in-app notification and updated "Last Updated" date.</p>
+
+            <h2>Contact Us</h2>
+            <ul>
+                <li><strong>Email:</strong> <a href="mailto:1percentbettertildeath@gmail.com">1percentbettertildeath@gmail.com</a></li>
+                <li><strong>Response Time:</strong> Within 30 days</li>
+            </ul>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="../terms/">Terms of Service</a>
+                <a href="../policy/">Privacy Policy</a>
+                <a href="mailto:1percentbettertildeath@gmail.com">Contact Support</a>
+            </div>
+            <p class="copyright">© 2026 1% Better. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
