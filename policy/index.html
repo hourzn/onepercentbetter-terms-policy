@@ -201,9 +201,10 @@
             <h3>1. Account Information</h3>
             <ul>
                 <li><strong>Email address</strong> — For authentication, account recovery, and service communications</li>
-                <li><strong>Password</strong> — Stored only in securely hashed form; never in plain text</li>
+                <li><strong>Password</strong> — Stored only in securely hashed form (bcrypt); never in plain text</li>
                 <li><strong>Username/Display name</strong> (optional) — For personalization</li>
-                <li><strong>Profile picture</strong> (optional) — Stored in encrypted cloud storage</li>
+                <li><strong>Profile picture</strong> (optional) — Stored in encrypted cloud storage (Supabase). Requires camera or photo library access when you choose to upload</li>
+                <li><strong>Bio</strong> (optional) — Short description you may add to your profile</li>
             </ul>
 
             <h3>2. Habit & Progress Data</h3>
@@ -218,27 +219,29 @@
 
             <h3>3. AI Coach Interactions</h3>
             <ul>
-                <li>Chat messages processed to generate personalized responses</li>
-                <li>Habit context used to provide relevant advice</li>
-                <li>AI usage counts tracked for free tier limits</li>
+                <li>Chat messages you send to the AI Coach</li>
+                <li>Habit context (name, category, streak data) shared with AI to provide relevant advice</li>
+                <li>AI usage counts tracked for free tier limits (30 messages/month for free users)</li>
+                <li>Last 50 messages stored locally on your device for conversation history</li>
             </ul>
             
             <div class="highlight-box important">
-                <strong>Third-Party AI Disclosure:</strong> AI conversations are processed through OpenAI's API via secure Supabase Edge Functions. By using the AI Coach feature, you consent to your messages being processed by OpenAI. We do not use your data to train AI models.
+                <strong>Third-Party AI Disclosure:</strong> AI conversations are processed through OpenAI's API (GPT-4o-mini model) via secure Supabase Edge Functions. Conversation history is stored locally on your device and sent with each request to maintain context. <strong>API logging is disabled</strong> — OpenAI does not use your data to train models or retain messages beyond processing your request.
             </div>
 
             <h3>4. Device & Technical Information</h3>
             <ul>
                 <li><strong>Device type and OS</strong> — For compatibility and debugging</li>
-                <li><strong>Push notification tokens</strong> — To deliver reminders (if enabled)</li>
+                <li><strong>Push notification tokens</strong> — To deliver habit reminders (only if you enable notifications)</li>
                 <li><strong>Time zone</strong> — For accurate reminder scheduling</li>
-                <li><strong>App version</strong> — For troubleshooting</li>
+                <li><strong>App version</strong> — For troubleshooting and updates</li>
             </ul>
 
             <h3>5. Purchase Information</h3>
             <ul>
                 <li>Subscription status and entitlements (managed by RevenueCat)</li>
-                <li>We do NOT receive or store payment card details — payments processed by App Store/Play Store</li>
+                <li>RevenueCat customer ID linked to your account</li>
+                <li>We do NOT receive or store payment card details — all payments processed exclusively by App Store/Play Store</li>
             </ul>
 
             <h2>Information We Do NOT Collect</h2>
@@ -246,10 +249,12 @@
                 <ul>
                     <li>❌ No cross-app/website tracking (no IDFA/GAID)</li>
                     <li>❌ No precise location data</li>
-                    <li>❌ No contacts, photos library, or camera roll access</li>
+                    <li>❌ No contacts access</li>
+                    <li>❌ No background photo library access — Camera/Photos only accessed when you choose to upload a profile picture</li>
                     <li>❌ No health data from HealthKit or Google Fit</li>
                     <li>❌ No third-party advertising SDKs</li>
-                    <li>❌ No selling of personal information</li>
+                    <li>❌ No analytics or crash reporting SDKs</li>
+                    <li>❌ No selling of personal information — Ever</li>
                 </ul>
             </div>
 
@@ -278,17 +283,34 @@
             </ul>
 
             <h2>Third-Party Services</h2>
-            <ul>
-                <li><strong>Supabase</strong> — Authentication, database, file storage</li>
-                <li><strong>OpenAI</strong> — AI coaching (processes chat messages)</li>
-                <li><strong>RevenueCat</strong> — Subscription management</li>
-                <li><strong>Apple App Store / Google Play</strong> — Distribution and payments</li>
-                <li><strong>Expo</strong> — Push notification delivery</li>
-            </ul>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Service</th><th>Purpose</th><th>Data Shared</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Supabase</strong></td><td>Authentication, database, file storage</td><td>All account & habit data</td></tr>
+                    <tr><td><strong>OpenAI</strong></td><td>AI coaching responses (GPT-4o-mini)</td><td>Chat messages, habit context only</td></tr>
+                    <tr><td><strong>RevenueCat</strong></td><td>Subscription management</td><td>User ID, purchase status</td></tr>
+                    <tr><td><strong>Apple App Store</strong></td><td>iOS distribution, payments</td><td>Standard App Store data</td></tr>
+                    <tr><td><strong>Google Play Store</strong></td><td>Android distribution, payments</td><td>Standard Play Store data</td></tr>
+                    <tr><td><strong>Expo (EAS)</strong></td><td>Push notification delivery</td><td>Device push tokens only</td></tr>
+                </tbody>
+            </table>
             
             <div class="highlight-box important">
-                <strong>Data Sharing:</strong> We share data with third parties only as necessary to provide the service. We never sell your data for advertising.
+                <strong>Data Sharing:</strong> We share data with third parties ONLY as necessary to provide the service. We never sell your data for advertising or any other purpose.
             </div>
+
+            <h2>On-Device Storage</h2>
+            <p>Some data is stored locally on your device for performance and offline access:</p>
+            <ul>
+                <li><strong>Auth tokens</strong> — Stored in iOS Keychain / Android Keystore (encrypted)</li>
+                <li><strong>AI chat history</strong> — Last 50 messages stored locally</li>
+                <li><strong>Theme preferences</strong> — Your selected app theme</li>
+                <li><strong>Notification settings</strong> — Your notification preferences</li>
+                <li><strong>Custom categories</strong> — Any categories you create</li>
+            </ul>
+            <p>This local data is deleted when you uninstall the app.</p>
 
             <h2>Your Rights & Choices</h2>
             <h3>All Users:</h3>
@@ -359,8 +381,8 @@
 
         <footer>
             <div class="footer-links">
-                <a href="../terms/">Terms of Service</a>
-                <a href="../policy/">Privacy Policy</a>
+                <a href="https://hourzn.github.io/onepercentbetter-terms-policy/terms/">Terms of Service</a>
+                <a href="https://hourzn.github.io/onepercentbetter-terms-policy/policy/">Privacy Policy</a>
                 <a href="mailto:1percentbettertildeath@gmail.com">Contact Support</a>
             </div>
             <p class="copyright">© 2026 1% Better. All rights reserved.</p>
